@@ -5,7 +5,11 @@ import { fileURLToPath } from "url";
 import express from "express";
 import cors from "cors";
 import connectDB from "./config/db.config.js";
+import { seedDatabase } from "./data/seedData.js";
 import authRouter from "./routes/authRoutes.js";
+import challengeRouter from "./routes/challengeRoutes.js";
+import quizRouter from "./routes/quizRoutes.js";
+import analyticsRouter from "./routes/analyticsRoutes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,13 +29,16 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: "256kb" }));
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", message: "SkillQuest API running" });
 });
 
 app.use("/api", authRouter);
+app.use("/api/challenges", challengeRouter);
+app.use("/api/quiz", quizRouter);
+app.use("/api", analyticsRouter);
 
 app.use("/api", (req, res) => {
   res.status(404).json({ message: "API route not found" });
@@ -55,6 +62,7 @@ const startServer = async () => {
   }
 
   await connectDB();
+  await seedDatabase();
 
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

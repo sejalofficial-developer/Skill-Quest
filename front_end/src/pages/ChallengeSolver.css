@@ -1,0 +1,277 @@
+.solver-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.solver-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.back-link {
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: #0ea5e9;
+}
+
+.solver-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.solver-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 42%) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.problem-pane,
+.editor-pane {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.problem-pane h1 {
+  font-size: 22px;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.problem-description {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #334155;
+  margin-bottom: 18px;
+}
+
+.problem-section {
+  margin-top: 18px;
+}
+
+.problem-section h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.example-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.example-box code,
+.signature-note code,
+.tc-body code {
+  font-family: Consolas, monospace;
+  background: #e2e8f0;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+.example-exp {
+  color: #64748b;
+}
+
+.constraints-list {
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.signature-note {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.editor-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.editor-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lang-pill {
+  background: #0f172a;
+  color: #38bdf8;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reset-btn {
+  padding: 9px 14px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.test-results-panel {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 14px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.results-header h3 {
+  font-size: 15px;
+}
+
+.runtime-meta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.results-placeholder {
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.runner-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: Consolas, monospace;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+
+.test-cases-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.test-case-card {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  border: 1px solid #e2e8f0;
+}
+
+.test-case-card.passed {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.test-case-card.failed {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.tc-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.test-case-card.passed .tc-head strong {
+  color: #166534;
+}
+
+.test-case-card.failed .tc-head strong {
+  color: #991b1b;
+}
+
+.tc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #334155;
+  word-break: break-word;
+}
+
+.tc-error {
+  color: #991b1b;
+  font-family: Consolas, monospace;
+}
+
+.console-logs {
+  margin-top: 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.console-logs h4 {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.console-logs pre {
+  font-family: Consolas, monospace;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 1050px) {
+  .solver-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .test-cases-list {
+    grid-template-columns: 1fr;
+  }
+}

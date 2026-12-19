@@ -1,0 +1,135 @@
+.leaderboard-page {
+  max-width: 1100px;
+}
+
+.podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.podium-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  border-top: 4px solid #cbd5e1;
+}
+
+.podium-card.rank-1 {
+  border-top-color: #eab308;
+}
+
+.podium-card.rank-2 {
+  border-top-color: #94a3b8;
+}
+
+.podium-card.rank-3 {
+  border-top-color: #c2410c;
+}
+
+.podium-card.is-me {
+  outline: 2px solid #0ea5e9;
+}
+
+.podium-rank {
+  font-size: 13px;
+  font-weight: 800;
+  color: #64748b;
+  letter-spacing: 0.5px;
+}
+
+.podium-card h3 {
+  font-size: 18px;
+  margin: 6px 0 2px;
+  color: #0f172a;
+}
+
+.podium-email {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+.podium-points {
+  font-size: 26px;
+  font-weight: 800;
+  color: #2563eb;
+}
+
+.podium-sub {
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.table-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  overflow-x: auto;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.leaderboard-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748b;
+  background: #f8fafc;
+}
+
+.current-user-row {
+  background: #f0f9ff;
+}
+
+.rank-cell {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.learner-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.learner-cell span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.you-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: #0ea5e9;
+  color: #fff;
+}
+
+.points-cell {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+@media (max-width: 768px) {
+  .podium-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -23,6 +23,7 @@ api.interceptors.response.use(
       if (!requestUrl.includes("/login") && !requestUrl.includes("/signup")) {
         localStorage.removeItem("token");
         localStorage.removeItem("userEmail");
+        localStorage.removeItem("userName");
         window.location.href = "/";
       }
     }

@@ -1,13 +1,13 @@
 .app-layout {
   display: flex;
   min-height: 100vh;
-  background: #f4f6f9;
+  background: #f1f5f9;
 }
 
 .sidebar {
-  width: 240px;
+  width: 245px;
   flex-shrink: 0;
-  background: #141e30;
+  background: #0f172a;
   color: #fff;
   padding: 24px 16px;
   display: flex;
@@ -17,36 +17,48 @@
 
 .sidebar-brand {
   text-align: center;
-  margin-bottom: 28px;
-  font-size: 22px;
+  font-size: 23px;
   letter-spacing: 0.4px;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sidebar-tagline {
+  text-align: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #94a3b8;
+  margin: 4px 0 26px;
 }
 
 .sidebar-nav {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .nav-link {
   display: block;
-  padding: 12px 14px;
+  padding: 11px 14px;
   border-radius: 8px;
   color: #cbd5e1;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .nav-link:hover {
-  background: #243b55;
+  background: #1e293b;
   color: #fff;
 }
 
 .nav-link.active {
-  background: linear-gradient(to right, #00c6ff, #0072ff);
+  background: linear-gradient(to right, #0ea5e9, #2563eb);
   color: #fff;
 }
 
@@ -61,6 +73,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s ease;
+  margin-top: 20px;
 }
 
 .logout-btn:hover {
@@ -70,27 +83,32 @@
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 24px;
+  padding: 24px 28px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .app-layout {
     flex-direction: column;
   }
 
   .sidebar {
     width: 100%;
-    gap: 16px;
+    padding: 16px;
   }
 
-  .sidebar-brand {
-    margin-bottom: 12px;
+  .sidebar-tagline {
+    margin-bottom: 14px;
   }
 
   .sidebar-nav {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
+  }
+
+  .logout-btn {
+    max-width: 180px;
+    align-self: center;
   }
 
   .main-content {

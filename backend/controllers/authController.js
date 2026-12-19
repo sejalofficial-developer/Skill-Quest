@@ -8,10 +8,21 @@ const MIN_PASSWORD_LENGTH = 6;
 const normalizeEmail = (value) =>
   typeof value === "string" ? value.trim().toLowerCase() : "";
 
+const formatUser = (user) => ({
+  id: user._id,
+  name: user.name || user.email.split("@")[0],
+  email: user.email,
+  totalPoints: user.totalPoints || 0,
+  solvedCount: Array.isArray(user.solvedChallenges) ? user.solvedChallenges.length : 0,
+  solvedChallenges: user.solvedChallenges || [],
+});
+
 // REGISTER
 export const registerUser = async (req, res) => {
   const email = normalizeEmail(req.body?.email);
   const password = typeof req.body?.password === "string" ? req.body.password : "";
+  const rawName = typeof req.body?.name === "string" ? req.body.name.trim() : "";
+  const name = rawName ? rawName.slice(0, 60) : "";
 
   if (!email || !password) {
     return res.status(400).json({ message: "Email and password are required" });
@@ -36,13 +47,14 @@ export const registerUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({
+      name,
       email,
       password: hashedPassword,
     });
 
     return res.status(201).json({
       message: "User registered successfully",
-      user: { id: user._id, email: user.email },
+      user: formatUser(user),
     });
   } catch (error) {
     if (error?.code === 11000) {
@@ -73,6 +85,9 @@ export const loginUser = async (req, res) => {
       return res.status(401).json({ message: "Invalid email or password" });
     }
 
+    user.lastActiveAt = new Date();
+    await user.save();
+
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
       expiresIn: "1d",
     });
@@ -80,7 +95,7 @@ export const loginUser = async (req, res) => {
     return res.status(200).json({
       message: "Login successful",
       token,
-      user: { id: user._id, email: user.email },
+      user: formatUser(user),
     });
   } catch (error) {
     console.error("Login error:", error);
@@ -97,7 +112,7 @@ export const getMe = async (req, res) => {
     }
 
     return res.status(200).json({
-      user: { id: user._id, email: user.email },
+      user: formatUser(user),
     });
   } catch (error) {
     console.error("GetMe error:", error);

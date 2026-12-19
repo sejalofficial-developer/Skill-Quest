@@ -1,0 +1,45 @@
+.code-editor-shell {
+  display: flex;
+  flex: 1;
+  min-height: 280px;
+  background: #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.line-gutter {
+  width: 44px;
+  padding: 14px 8px 14px 4px;
+  text-align: right;
+  color: #64748b;
+  background: #111c33;
+  user-select: none;
+  overflow: hidden;
+  border-right: 1px solid #1e293b;
+  flex-shrink: 0;
+}
+
+.code-textarea {
+  flex: 1;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+}
+
+.code-textarea::placeholder {
+  color: #475569;
+}

@@ -1,42 +1,33 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/client";
-import { COURSES } from "../data/courses";
 import "./Dashboard.css";
 
-const readCourseProgress = () => {
-  try {
-    const saved = JSON.parse(localStorage.getItem("courseProgress") || "{}");
-    return COURSES.map((course) => ({
-      ...course,
-      progress: typeof saved[course.id] === "number" ? saved[course.id] : course.progress,
-    }));
-  } catch {
-    return COURSES;
-  }
-};
-
 const Dashboard = () => {
-  const [userEmail, setUserEmail] = useState(() => localStorage.getItem("userEmail") || "");
-  const courses = readCourseProgress();
-  const totalCourses = courses.length;
-  const completedCourses = courses.filter((c) => c.progress >= 100).length;
-  const pendingCourses = totalCourses - completedCourses;
-  const lastQuizScore = localStorage.getItem("lastQuizScore");
+  const [analytics, setAnalytics] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
 
     api
-      .get("/me")
+      .get("/analytics")
       .then((res) => {
-        if (active && res.data?.user?.email) {
-          setUserEmail(res.data.user.email);
-          localStorage.setItem("userEmail", res.data.user.email);
+        if (!active) return;
+        setAnalytics(res.data);
+        if (res.data?.summary?.email) {
+          localStorage.setItem("userEmail", res.data.summary.email);
+        }
+        if (res.data?.summary?.name) {
+          localStorage.setItem("userName", res.data.summary.name);
         }
       })
-      .catch(() => {
-        // 401 is handled by the Axios response interceptor
+      .catch((err) => {
+        if (active) setError(err.response?.data?.message || "Failed to load dashboard.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
 
     return () => {
@@ -44,42 +35,106 @@ const Dashboard = () => {
     };
   }, []);
 
+  const summary = analytics?.summary;
+  const displayName = summary?.name || localStorage.getItem("userName") || "Coder";
+  const recent = analytics?.recentSubmissions?.slice(0, 5) || [];
+
   return (
     <div className="dashboard-view">
       <header className="navbar">
-        <h3>Welcome Back</h3>
-        <p>{userEmail || "Learner Dashboard"}</p>
+        <div>
+          <h3>Welcome back, {displayName}</h3>
+          <p>{summary?.email || localStorage.getItem("userEmail") || "SkillQuest Platform"}</p>
+        </div>
+        <div className="navbar-actions">
+          <Link to="/challenges" className="primary-btn">
+            Solve Challenges
+          </Link>
+          <Link to="/editor" className="secondary-btn">
+            Open Editor
+          </Link>
+        </div>
       </header>
 
-      <section className="cards" aria-label="Learning summary">
+      {error && <div className="error-banner">{error}</div>}
+
+      <section className="cards" aria-label="Platform summary">
         <div className="card">
-          <h4>Total Courses</h4>
-          <p>{totalCourses}</p>
+          <h4>Total Points</h4>
+          <p>{loading ? "..." : summary?.totalPoints ?? 0}</p>
         </div>
 
         <div className="card">
-          <h4>Completed</h4>
-          <p>{completedCourses}</p>
+          <h4>Leaderboard Rank</h4>
+          <p>{loading ? "..." : `#${summary?.rank ?? "-"}`}</p>
         </div>
 
         <div className="card">
-          <h4>Pending</h4>
-          <p>{pendingCourses}</p>
+          <h4>Challenges Solved</h4>
+          <p>
+            {loading
+              ? "..."
+              : `${summary?.solvedChallenges ?? 0}/${summary?.totalChallenges ?? 0}`}
+          </p>
         </div>
 
         <div className="card">
-          <h4>Latest Quiz Score</h4>
-          <p>{lastQuizScore !== null ? `${lastQuizScore}%` : "N/A"}</p>
+          <h4>Avg MCQ Accuracy</h4>
+          <p>{loading ? "..." : `${summary?.avgQuizScore ?? 0}%`}</p>
         </div>
       </section>
 
-      <section className="quick-actions">
-        <Link to="/courses" className="action-btn">
-          Browse Courses
+      <section className="feature-grid">
+        <Link to="/challenges" className="feature-tile">
+          <h3>Coding Challenges</h3>
+          <p>Easy, Medium &amp; Hard algorithmic problems with instant test cases.</p>
         </Link>
-        <Link to="/quiz" className="action-btn secondary">
-          Take Quiz
+        <Link to="/editor" className="feature-tile">
+          <h3>Online Code Editor</h3>
+          <p>Sandboxed JavaScript playground with live console output.</p>
         </Link>
+        <Link to="/quiz" className="feature-tile">
+          <h3>Programming MCQ Tests</h3>
+          <p>Server-graded quizzes with explanations and point rewards.</p>
+        </Link>
+        <Link to="/leaderboard" className="feature-tile">
+          <h3>Leaderboard</h3>
+          <p>Compete with peers and climb the global SkillQuest rankings.</p>
+        </Link>
+      </section>
+
+      <section className="recent-card">
+        <div className="recent-head">
+          <h4>Recent Activity</h4>
+          <Link to="/analytics">View Full Analytics &rarr;</Link>
+        </div>
+
+        {loading ? (
+          <p className="muted-note">Loading recent activity...</p>
+        ) : recent.length === 0 ? (
+          <p className="muted-note">
+            No attempts yet. Start a coding challenge or MCQ test to track your progress!
+          </p>
+        ) : (
+          <ul className="activity-list">
+            {recent.map((item) => (
+              <li key={item.id} className="activity-item">
+                <div>
+                  <strong>{item.title}</strong>
+                  <span>
+                    {item.type === "challenge" ? "Challenge" : "MCQ Test"} &middot; {item.difficulty}
+                  </span>
+                </div>
+                <div className="activity-meta">
+                  <span className="badge badge-points">+{item.pointsAwarded} pts</span>
+                  <span className={`badge ${item.passed ? "badge-easy" : "badge-hard"}`}>
+                    {item.scorePercent}%
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );
