@@ -138,3 +138,24 @@ npm run dev
 ---
 
 ⭐ If you find this project interesting, feel free to explore the repository!
+
+## Project Screenshots
+
+### Dashboard
+![Dashboard](screenshots/Dashboard.png)
+
+### Signup Page
+![Signup Page](screenshots/Signup-page.png)
+
+### Coding Challenges
+![Challenges](screenshots/Challenges.png)
+
+### Code Editor
+![Code Editor](screenshots/Code-Editor.png)
+
+### Analytics Dashboard
+![Analytics](screenshots/Analytics.png)
+
+### MCQ Quiz
+![MCQ Quiz](screenshots/Mcq-page.png)
+
